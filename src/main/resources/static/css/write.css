@@ -1,0 +1,41 @@
+@import url(/css/common/reset.css);
+
+    .write {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .write-con {
+      flex: 0 1 400px;
+      box-shadow: 1px 1px 10px #555555;
+      box-sizing: border-box;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: left;
+
+      padding: 30px 20px;
+      ox-sizing: border-box;
+      background-color: #0091DB;
+      color: #ffffff;
+    }
+
+    .write-con ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .write-con ul li {
+      padding: 10px 10px;
+      box-sizing: border-box;
+    }
+
+    .write-con ul li.s1 {
+      display: flex;
+      justify-content: space-between;
+      gap: 2px;
+    }

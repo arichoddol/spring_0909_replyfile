@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/boardList.css}">
+</head>
+<body>
+<div class="left-menu" th:replace="fragments/common :: commonFragment"></div>
+<div class="boardList">
+    <div class="boardList-con">
+        <h2>게시글 목록</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>내용</th>
+                    <th>작성자</th>
+                    <th>비밀번호</th>
+                    <th>조회수</th>
+                    <th>작성시각</th>
+                    <th>덧글 수</th>
+                    <th>이미지</th>
+                    <th>상세조회</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="board: ${boardDtoList}">
+                    <td th:text="${board.id}"></td>
+                    <td th:text="${board.title}"></td>
+                    <td th:text="${board.content}"></td>
+                    <td th:text="${board.writer}"></td>
+                    <td th:text="${board.boardPw}"></td>
+                    <td th:text="${board.hit}"></td>
+                    <td th:text="*{#temporals.format(board.createTime, 'yyyy/MM/dd HH:mm:ss')}"></td>
+                    <td th:text="${board.reviewCount}"></td>
+                    <td th:text="${board.attachFile}"></td>
+                    <td><a th:href="@{|/board/detail/${board.id}|}">조회</a></td>
+                </tr>
+                <tr>
+                    <td colspan="10">
+                        <a th:href="@{/}">HOME</a>
+                        <a th:href="@{/board/write}">글작성</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

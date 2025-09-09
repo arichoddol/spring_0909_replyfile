@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script th:src="@{/js/ajaxReply.js}" defer></script>
+    <link rel="stylesheet" th:href="@{/css/boardDetail.css}">
+</head>
+<body>
+<div class="left-menu" th:replace="fragments/common :: commonFragment"></div>
+<div class="write">
+    <div class="write-wrap">
+        <div class="write-con">
+            <h2>게시글 상세</h2>
+            <ul>
+                <li class="s1" th:if="${board.attachFile==1}">
+                    <span>파일</span>
+                    <span class="s2">
+                        <img th:src="@{|/upload/${board.newFileName}|}" alt="">
+                    </span>
+                </li>
+                <li class="s1"><span>제목</span><span class="s2" th:text="${board.title}"></span></li>
+                <li class="s1"><span>내용</span><span class="s2" th:text="${board.content}"></span></li>
+                <li class="s1"><span>글작성자</span><span class="s2" th:text="${board.writer}"></span></li>
+                <li class="s1"><span>글비밀번호</span><span class="s2" th:text="${board.boardPw}"></span></li>
+                <li class="s1"><span>댓글 수</span><span class="s2" th:text="${replyCount}"></span></li>
+                <li class="s1">
+                    <a th:href="@{/board/write}">글작성</a>
+                    <a th:href="@{/board/boardList}">글목록</a>
+                    <a th:href="@{/board/delete/{id}(id=${board.id})}">삭제</a>
+                </li>
+            </ul>
+        </div>
+        <div class="reply">
+            <div class="reply-con">
+                <div class="reply-write">
+                    <h2>Write Reply</h2>
+                    <form th:action="@{/reply/replyWrite}" method="post">
+                        <input type="hidden" readonly name="board_id" th:value="${board.id}">
+                        <ul>
+                            <li><textarea style="line-height:20px; padding:10px; box-sizing: border-box;"
+                                          name="replyContent" id="replyContent" cols="30" rows="1"></textarea></li>
+                            <li class="class2">
+                                <input type="text" style="line-height:20px; padding:10px; box-sizing: border-box;"
+                                       name="replyWriter" id="replyWriter" placeholder="작성자">
+                                <input type="button" value="작성" id="replyBtn">
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+                <div class="reply-List">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>댓글번호</th>
+                                <th>작성자</th>
+                                <th>내용</th>
+                                <th>작성시간</th>
+                            </tr>
+                        </thead>
+                        <tbody class="t-body">
+                            <tr th:each="reply: ${replyDtoList}">
+                                <td th:text="${reply.id}"></td>
+                                <td th:text="${reply.replyWriter}"></td>
+                                <td th:text="${reply.replyContent}"></td>
+                                <td th:text="${reply.createTime}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

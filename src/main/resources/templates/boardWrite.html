@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/write.css}">
+</head>
+<body>
+<div class="left-menu" th:replace="fragments/common :: commonFragment">
+</div>
+<div class="write">
+    <div class="write-con">
+        <h2>글작성</h2>
+        <form th:action="@{/board/write}" method="post" enctype="multipart/form-data"
+            th:object="${boardDto} " >
+            <ul>
+                <li class="s1"><span>제목</span> <input type="text" th:field="*{title}"></li>
+                <li th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error">Incorrect data</li>
+
+                <li><span>내용</span></li>
+                <li><textarea th:field="*{content}" cols="30" rows="10"></textarea></li>
+                <li th:if="${#fields.hasErrors('content')}" th:errors="*{content}" th:errorclass="error"><Incorrect data/li>
+
+                <li class="s1"><span>글작성자</span><input type="text" th:field="*{writer}"></li>
+                <li th:if="${#fields.hasErrors('writer')}" th:errors="*{writer}" th:errorclass="error">Incorrect data</li>
+
+                <li class="s1"><span>글비밀번호</span><input type="password" th:field="*{boardPw}"></li>
+                <li th:if="${#fields.hasErrors('boardPw')}" th:errors="*{boardPw}" th:errorclass="error">Incorrect data</li>
+
+                <li class="s1"><span>파일</span><input type="file" name="boardFile"></li>
+                <li><input type="submit" value="글작성"></li>
+            </ul>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
